@@ -1,6 +1,7 @@
 import "dotenv/config";
 import app from "./app.js";
 import { pool } from "./config/database.js";
+import { env } from "./config/env.js";
 
 const PORT = Number(process.env.PORT) || 5000;
 
@@ -10,8 +11,8 @@ async function startServer() {
 
     console.log("Database connected successfully");
 
-    app.listen(PORT, () => {
-      console.log(`Server running at http://localhost:${PORT}`);
+    app.listen(env.PORT, () => {
+      console.log(`Server running at http://localhost:${env.PORT}`);
     });
   } catch (error) {
     console.error("Failed to connect to database:", error);
