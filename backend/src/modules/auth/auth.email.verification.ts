@@ -6,7 +6,7 @@ export async function sendVerificationEmail(
   token: string,
 ): Promise<void> {
   const url = new URL("/verify-email", env.FRONTEND_URL);
-  url.searchParams.set("token", token);
+  url.hash = new URLSearchParams({ token }).toString();
 
   const verificationLink = url.toString();
 

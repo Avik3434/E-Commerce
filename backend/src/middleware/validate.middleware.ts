@@ -12,14 +12,20 @@ export const validate = (schema: ZodType): RequestHandler => {
 
     if (!result.success) {
       const errors = result.error.issues.map((issue) => ({
-        field: issue.path.join("."),
+        field: issue.path.slice(1).join("."),
         message: issue.message,
       }));
 
-      return next(
-        new AppError("Validation failed", 400, true, errors)
-      )
+      return next(new AppError("Validation failed", 400, true, errors));
     }
+
+    const data = result.data as {
+      body?: unknown;
+      query?: unknown;
+      params?: unknown;
+    };
+
+    if (data.body !== undefined) req.body = data.body;
 
     next();
   };
