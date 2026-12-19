@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import helmet from "helmet";
 
 import { env } from "./config/env.js";
 import { errorMiddleware } from "./middleware/error.middleware.js";
@@ -9,9 +10,19 @@ import authRoutes from "./modules/auth/auth.routes.js";
 
 const app = express();
 
-// Global Middleware
-app.use(cors({ origin: new URL(env.FRONTEND_URL).origin }));
-app.use(express.json());
+app.disable("x-powered-by");
+// app.set("trust proxy", 1); // enable only when deployed behind a proxy/load balancer
+app.use(helmet())
+
+app.use(
+  cors({
+    origin: new URL(env.FRONTEND_URL).origin, // one explicit origin, never "*"
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    // credentials: true,  // turn on when login uses cookies
+  })
+);
+app.use(express.json({limit: "10kb"}));
+
 
 // Test welcome
 app.get('/', (_req, res) => {

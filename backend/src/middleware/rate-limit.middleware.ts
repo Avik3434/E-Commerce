@@ -1,12 +1,18 @@
 import { rateLimit } from "express-rate-limit";
 import { AppError } from "../shared/errors/app-error.js";
 
-export const resendLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  limit: 20, // 20 requests per IP per window
-  standardHeaders: true,
-  legacyHeaders: false,
-  handler: (_req, _res, next) => {
-    next(new AppError("Too many requests. Please try again later.", 429));
-  },
-});
+function createLimiter(windowMs: number, limit: number) {
+  return rateLimit({
+    windowMs,
+    limit,
+    standardHeaders: true,
+    legacyHeaders: false,
+    handler: (_req, _res, next) => {
+      next(new AppError("Too many requests. Please try again later.", 429));
+    },
+  })
+}
+
+export const registerLimiter = createLimiter(60 * 60 * 1000, 10);      // 10/hour
+export const verifyEmailLimiter = createLimiter(15 * 60 * 1000, 10);   // 10/15 min
+export const resendLimiter = createLimiter(15 * 60 * 1000, 5);  
