@@ -30,7 +30,7 @@ export async function registerUser(input: RegisterInput) {
         id, email, password_hash, first_name, last_name,
         phone, status, created_at, updated_at
       )
-      VALUES ($1, $2, $3, $4, $5, $6, 'active', NOW(), NOW())
+      VALUES ($1, $2, $3, $4, $5, $6, 'pending', NOW(), NOW())
       ON CONFLICT (email) DO NOTHING
       RETURNING id, email, first_name, last_name, status, created_at`,
       [
@@ -103,10 +103,12 @@ export async function verifyEmail(token: string) {
 
     await client.query(
       `UPDATE users
-       SET email_verified_at = NOW(),
-           updated_at = NOW()
-       WHERE id = $1
-         AND email_verified_at IS NULL`,
+        SET email_verified_at = NOW(),
+            status = 'active',
+            updated_at = NOW()
+        WHERE id = $1
+          AND email_verified_at IS NULL
+          AND status = 'pending';`,
       [verificationToken.user_id]
     );
 
