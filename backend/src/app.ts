@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
+import cookieParser from "cookie-parser";
 
 import { env } from "./config/env.js";
 import { errorMiddleware } from "./middleware/error.middleware.js";
@@ -11,25 +12,30 @@ import authRoutes from "./modules/auth/auth.routes.js";
 const app = express();
 
 app.disable("x-powered-by");
-// app.set("trust proxy", 1); // enable only when deployed behind a proxy/load balancer
-app.use(helmet())
+
+// Enable only when deployed behind a correctly configured proxy.
+// app.set("trust proxy", 1);
+
+app.use(helmet());
 
 app.use(
   cors({
-    origin: new URL(env.FRONTEND_URL).origin, // one explicit origin, never "*"
+    origin: new URL(env.FRONTEND_URL).origin,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
-    // credentials: true,  // turn on when login uses cookies
+    credentials: true,
   })
 );
-app.use(express.json({limit: "10kb"}));
 
+app.use(express.json({ limit: "10kb" }));
+app.use(cookieParser());
 
-// Test welcome
-app.get('/', (_req, res) => {
-  res.status(200).send("Backend is running")
-})
-// Auth post
-app.use('/api/auth', authRoutes)
+// Welcome route
+app.get("/", (_req, res) => {
+  res.status(200).send("Backend is running");
+});
+
+// Authentication routes
+app.use("/api/auth", authRoutes);
 
 // Health check
 app.get("/api/health", (_req, res) => {
@@ -42,7 +48,7 @@ app.get("/api/health", (_req, res) => {
 // Handle unknown routes
 app.use(notFoundMiddleware);
 
-// Centralized error handler 
-app.use(errorMiddleware)
+// Centralized error handler
+app.use(errorMiddleware);
 
 export default app;

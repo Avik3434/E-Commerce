@@ -30,3 +30,12 @@ export const registerSchema = z.object({
       .or(z.literal("").transform(() => undefined)),
   }),
 });
+
+export const loginSchema = z.object({
+  body: z.object({
+    email: z.string().trim().toLowerCase().pipe(z.email().max(255)),
+    password: z.string().min(1).max(128), // no min(8) here, only on register
+  }),
+});
+
+export type LoginBody = z.infer<typeof loginSchema>["body"];

@@ -1,5 +1,6 @@
 import { rateLimit } from "express-rate-limit";
 import { AppError } from "../shared/errors/app-error.js";
+import { env } from "../config/env.js";
 
 function createLimiter(windowMs: number, limit: number) {
   return rateLimit({
@@ -15,4 +16,11 @@ function createLimiter(windowMs: number, limit: number) {
 
 export const registerLimiter = createLimiter(60 * 60 * 1000, 10);      // 10/hour
 export const verifyEmailLimiter = createLimiter(15 * 60 * 1000, 10);   // 10/15 min
-export const resendLimiter = createLimiter(15 * 60 * 1000, 5);  
+export const resendLimiter = createLimiter(15 * 60 * 1000, 5); 
+
+export const loginLimiter = createLimiter(
+  15 * 60 * 1000,
+  env.NODE_ENV === "production" ? 10 : 100
+);
+
+export const refreshLimiter = createLimiter(15 * 60 * 1000, 60);

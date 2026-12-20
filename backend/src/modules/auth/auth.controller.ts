@@ -1,7 +1,15 @@
-import type { Request, Response, NextFunction } from "express";
+import type { CookieOptions,Request, Response, NextFunction } from "express";
 import { registerUser, verifyEmail, createResendVerificationToken } from "./auth.service.js";
 import { sendVerificationEmail } from "./auth.email.verification.js";
 import type { ResendVerificationBody } from "./auth.validation.js";
+import { env } from "../../config/env.js";
+import { loginUser, getCurrentUser } from "./login.service.js";
+import { signAccessToken } from "../../shared/utils/access-token.js";
+import type { LoginBody } from "./auth.validation.js";
+import { REFRESH_TOKEN_TTL_DAYS } from "./auth.constants.js";
+import { revokeSessionByRefreshToken, revokeAllSessions } from "./session.service.js";
+import { AppError } from "../../shared/errors/app-error.js";
+import { rotateRefreshToken } from "./session.service.js";
 
 export async function registerController(
   req: Request,
@@ -77,6 +85,137 @@ export async function resendVerificationController(
       message:
         "If an account with that email exists and isn't verified yet, a new verification link has been sent.",
     });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export const REFRESH_COOKIE = "refresh_token";
+
+const refreshCookieOptions: CookieOptions = {
+  httpOnly: true,
+  secure: env.NODE_ENV === 'production',
+  sameSite: "lax",
+  path: "/api/auth"
+}
+
+export function setRefreshCookie(res: Response, token: string) {
+  res.cookie(REFRESH_COOKIE, token, {
+    ...refreshCookieOptions,
+    maxAge: REFRESH_TOKEN_TTL_DAYS * 24 * 60 * 60 * 1000,
+  });
+} 
+
+export function clearRefreshCookie(res: Response) {
+  res.clearCookie(REFRESH_COOKIE, refreshCookieOptions);
+}
+
+export async function loginController(
+  req: Request,
+  res: Response,
+  next: NextFunction
+) {
+  try {
+    const { email, password } = req.body as LoginBody;
+
+    const result = await loginUser(
+      { email, password },
+      { userAgent: req.get("user-agent"), ip: req.ip }
+    );
+
+    const accessToken = await signAccessToken(result.user.id, result.sessionId);
+
+    setRefreshCookie(res, result.refreshToken);
+    res.set("Cache-Control", "no-store");
+    res.status(200).json({
+      success: true,
+      data: { accessToken, user: result.user },
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function meController(
+  req: Request,
+  res: Response,
+  next: NextFunction
+) {
+  try {
+    const user = await getCurrentUser(req.auth!.userId);
+    res.status(200).json({ success: true, data: { user } });
+  } catch (error) {
+    next(error);
+  }
+}
+
+
+
+const TOKEN_REGEX = /^[0-9a-f]{64}$/;
+
+export async function logoutController(
+  req: Request,
+  res: Response,
+  next: NextFunction
+) {
+  try {
+    console.log("cookies:", req.cookies, "| header:", req.headers.cookie);
+    const token = req.cookies?.[REFRESH_COOKIE];
+
+    if (typeof token === "string" && TOKEN_REGEX.test(token)) {
+      await revokeSessionByRefreshToken(token);
+    }
+
+    clearRefreshCookie(res);
+    res.status(200).json({ success: true, message: "Logged out" });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function logoutAllController(
+  req: Request,
+  res: Response,
+  next: NextFunction
+) {
+  try {
+    await revokeAllSessions(req.auth!.userId);
+
+    clearRefreshCookie(res);
+    res.status(200).json({ success: true, message: "Logged out of all devices" });
+  } catch (error) {
+    next(error);
+  }
+}
+
+
+
+export async function refreshController(
+  req: Request,
+  res: Response,
+  next: NextFunction
+) {
+  try {
+    const token = req.cookies?.[REFRESH_COOKIE];
+
+    if (typeof token !== "string" || !TOKEN_REGEX.test(token)) {
+      clearRefreshCookie(res);
+      throw new AppError("Authentication required", 401);
+    }
+
+    let rotated;
+    try {
+      rotated = await rotateRefreshToken(token);
+    } catch (error) {
+      if (error instanceof AppError) clearRefreshCookie(res);
+      throw error;
+    }
+
+    const accessToken = await signAccessToken(rotated.userId, rotated.sessionId);
+
+    setRefreshCookie(res, rotated.refreshToken);
+    res.set("Cache-Control", "no-store");
+    res.status(200).json({ success: true, data: { accessToken } });
   } catch (error) {
     next(error);
   }

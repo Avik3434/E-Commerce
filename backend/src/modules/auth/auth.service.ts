@@ -1,8 +1,11 @@
-import { randomUUID } from "node:crypto";
+import { randomUUID, randomBytes } from "node:crypto";
 import { pool } from "../../config/database.js";
-import { hashPassword } from "../../shared/utils/password.js";
+import { hashPassword, verifyPassword } from "../../shared/utils/password.js";
 import { generateToken, hashToken } from '../../shared/utils/token.js';
 import { AppError } from "../../shared/errors/app-error.js";
+import { withTransaction } from "../../shared/utils/transaction.js";
+
+import { createSession, type SessionMeta } from "./session.service.js";
 
 interface RegisterInput {
   firstName: string;

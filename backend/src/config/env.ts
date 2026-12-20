@@ -5,7 +5,7 @@ const envSchema = z
     NODE_ENV: z
       .enum(["development", "test", "production"])
       .default("development"),
-
+    JWT_SECRET: z.string().min(32),
     PORT: z.coerce.number().int().positive().default(5000),
 
     DATABASE_URL: z.string().min(1),
