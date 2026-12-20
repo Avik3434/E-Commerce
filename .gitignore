@@ -4,5 +4,5 @@ dist/
 .env.*
 !.env.example
 
-backend/
+# backend/
 ARCHITECTURE.md
