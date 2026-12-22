@@ -3,7 +3,7 @@ import {
   registerController,
   verifyEmailController,
   meController,
-  logoutAllController, 
+  logoutAllController,
   logoutController,
   refreshController
 } from "./auth.controller.js";
@@ -12,9 +12,31 @@ import {
   verifyEmailSchema,
 } from "./auth.validation.js";
 import { validate } from "../../middleware/validate.middleware.js";
-import { resendLimiter, verifyEmailLimiter, registerLimiter, loginLimiter, refreshLimiter } from "../../middleware/rate-limit.middleware.js";
-import { resendVerificationSchema, loginSchema } from "./auth.validation.js";
-import { resendVerificationController, loginController } from "./auth.controller.js";
+import { 
+  resendLimiter, 
+  verifyEmailLimiter, 
+  registerLimiter, 
+  loginLimiter, 
+  refreshLimiter ,
+  forgotPasswordLimiter,
+  resetPasswordLimiter,
+  changePasswordLimiter,
+
+} from "../../middleware/rate-limit.middleware.js";
+import { 
+  resendVerificationSchema, 
+  loginSchema,
+  forgotPasswordSchema,
+  resetPasswordSchema,
+  changePasswordSchema
+ } from "./auth.validation.js";
+import { 
+  resendVerificationController, 
+  loginController,
+  resetPasswordController,
+  forgotPasswordController,
+  changePasswordController
+ } from "./auth.controller.js";
 import { requireAuth } from "../../middleware/require.auth.middleware.js";
 
 const router = Router();
@@ -70,4 +92,15 @@ router.post(
   refreshLimiter,
   refreshController
 )
+
+router.post("/forgot-password", forgotPasswordLimiter, validate(forgotPasswordSchema), forgotPasswordController);
+router.post("/reset-password", resetPasswordLimiter, validate(resetPasswordSchema), resetPasswordController);
+
+router.post(
+  "/change-password",
+  requireAuth,
+  changePasswordLimiter,
+  validate(changePasswordSchema),
+  changePasswordController
+);
 export default router;

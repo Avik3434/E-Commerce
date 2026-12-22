@@ -10,6 +10,9 @@ import { REFRESH_TOKEN_TTL_DAYS } from "./auth.constants.js";
 import { revokeSessionByRefreshToken, revokeAllSessions } from "./session.service.js";
 import { AppError } from "../../shared/errors/app-error.js";
 import { rotateRefreshToken } from "./session.service.js";
+import { createPasswordResetToken, resetPassword, changePassword } from "./password.service.js";
+import { sendPasswordResetEmail } from "./auth.email.reset.js";
+import type { ForgotPasswordBody, ResetPasswordBody, ChangePasswordBody, changePasswordSchema } from "./auth.validation.js";
 
 export async function registerController(
   req: Request,
@@ -216,6 +219,74 @@ export async function refreshController(
     setRefreshCookie(res, rotated.refreshToken);
     res.set("Cache-Control", "no-store");
     res.status(200).json({ success: true, data: { accessToken } });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function forgotPasswordController(
+  req: Request,
+  res: Response,
+  next: NextFunction
+) {
+  try {
+    const { email } = req.body as ForgotPasswordBody;
+
+    const result = await createPasswordResetToken(email);
+
+    if (result) {
+      // not awaited on purpose: response time must not reveal whether the email exists
+      sendPasswordResetEmail(result.email, result.token).catch((err) =>
+        console.error("Password reset email failed:", err.message)
+      );
+    }
+
+    res.status(200).json({
+      success: true,
+      message:
+        "If an account with that email exists, a password reset link has been sent.",
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function resetPasswordController(
+  req: Request,
+  res: Response,
+  next: NextFunction
+) {
+  try {
+    const { token, password } = req.body as ResetPasswordBody;
+
+    await resetPassword(token, password);
+
+    clearRefreshCookie(res); // this browser's own session is dead too
+    res.status(200).json({
+      success: true,
+      message: "Password updated. Please log in with your new password.",
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function changePasswordController(
+  req: Request,
+  res: Response,
+  next: NextFunction
+) {
+  try {
+    const { currentPassword, newPassword } = req.body as ChangePasswordBody;
+
+    await changePassword(
+      req.auth!.userId,
+      req.auth!.sessionId,
+      currentPassword,
+      newPassword
+    );
+
+    res.status(200).json({ success: true, message: "Password updated" });
   } catch (error) {
     next(error);
   }

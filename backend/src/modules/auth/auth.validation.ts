@@ -39,3 +39,33 @@ export const loginSchema = z.object({
 });
 
 export type LoginBody = z.infer<typeof loginSchema>["body"];
+
+export const forgotPasswordSchema = z.object({
+  body: z.object({
+    email: z.string().trim().toLowerCase().pipe(z.email().max(255)),
+  }),
+});
+
+export const resetPasswordSchema = z.object({
+  body: z.object({
+    token: z.string().regex(/^[0-9a-f]{64}$/, "Invalid token"),
+    password: z.string().min(8).max(128), // same rules as register
+  }),
+});
+
+export type ForgotPasswordBody = z.infer<typeof forgotPasswordSchema>["body"];
+export type ResetPasswordBody = z.infer<typeof resetPasswordSchema>["body"];
+
+export const changePasswordSchema = z.object({
+  body: z
+    .object({
+      currentPassword: z.string().min(1).max(128),
+      newPassword: z.string().min(8).max(128),
+    })
+    .refine((d) => d.currentPassword !== d.newPassword, {
+      message: "New password must be different from the current one",
+      path: ["newPassword"],
+    }),
+});
+
+export type ChangePasswordBody = z.infer<typeof changePasswordSchema>["body"];

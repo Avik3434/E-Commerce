@@ -24,3 +24,8 @@ export const loginLimiter = createLimiter(
 );
 
 export const refreshLimiter = createLimiter(15 * 60 * 1000, 60);
+
+export const forgotPasswordLimiter = createLimiter(15 * 60 * 1000, 5);
+export const resetPasswordLimiter = createLimiter(15 * 60 * 1000, 10);
+
+export const changePasswordLimiter = createLimiter(15 * 60 * 1000, 10);
