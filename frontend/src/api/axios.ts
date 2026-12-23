@@ -12,7 +12,7 @@ async function doRefresh(): Promise<string> {
     }
   );
 
-  const accessToken = response.data.accessToken;
+  const accessToken = response.data.data.accessToken;
 
   if (typeof accessToken !== 'string' || !accessToken) {
     throw new Error("Invalid refresh response");
