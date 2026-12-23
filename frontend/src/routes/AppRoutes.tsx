@@ -2,15 +2,13 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ProtectedRoute } from "./ProtectedRoute";
 import { GuestRoute } from "./GuestRoute";
 import ProfilePage from "../features/auth/pages/ProfilePage";
-
+import RegisterPage from "../features/auth/pages/RegisterPage";
 import LoginPage from "../features/auth/pages/LoginPage";
 function HomePage() {
   return <h1>Home Page</h1>;
 }
 
-function RegisterPage() {
-  return <h1>Register Page</h1>;
-}
+
 
 // function ProfilePage() {
 //   return <h1>Profile Page</h1>;
