@@ -4,12 +4,10 @@ import { GuestRoute } from "./GuestRoute";
 import ProfilePage from "../features/auth/pages/ProfilePage";
 import RegisterPage from "../features/auth/pages/RegisterPage";
 import LoginPage from "../features/auth/pages/LoginPage";
+import VerifyEmailPage from "../features/auth/pages/VerifyEmailPage";
 function HomePage() {
   return <h1>Home Page</h1>;
 }
-
-
-
 // function ProfilePage() {
 //   return <h1>Profile Page</h1>;
 // }
@@ -24,6 +22,7 @@ function AppRoutes() {
       <Routes>
         {/* Public routes */}
         <Route path="/" element={<HomePage />} />
+        <Route path="/verify-email" element={<VerifyEmailPage />} />
 
         {/* Guest routes */}
         <Route element={<GuestRoute />}>

@@ -84,7 +84,7 @@ export const refreshToken = async () => {
 };
 
 
-export const resendVerifcationEmail = async (data: EmailPayload) => {
+export const resendVerificationEmail = async (data: EmailPayload) => {
   const response = await api.post("/auth/resend-verification", data)
   return response.data;
 }
