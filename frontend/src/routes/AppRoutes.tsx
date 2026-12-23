@@ -1,0 +1,46 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { ProtectedRoute } from "./ProtectedRoute";
+import { GuestRoute } from "./GuestRoute";
+import ProfilePage from "../features/auth/pages/ProfilePage";
+
+import LoginPage from "../features/auth/pages/LoginPage";
+function HomePage() {
+  return <h1>Home Page</h1>;
+}
+
+function RegisterPage() {
+  return <h1>Register Page</h1>;
+}
+
+// function ProfilePage() {
+//   return <h1>Profile Page</h1>;
+// }
+
+function OrdersPage() {
+  return <h1>Orders Page</h1>;
+}
+
+function AppRoutes() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        {/* Public routes */}
+        <Route path="/" element={<HomePage />} />
+
+        {/* Guest routes */}
+        <Route element={<GuestRoute />}>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+        </Route>
+        {/* Protected routes */}
+        <Route element={<ProtectedRoute />}>
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/orders" element={<OrdersPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
+
+}
+
+export default AppRoutes
