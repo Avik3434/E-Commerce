@@ -1,1 +1,24 @@
 @import "tailwindcss";
+
+@theme {
+  /* Primary */
+  --color-forest: #2F5D3A;
+  --color-sage: #718C72;
+  --color-soft-sage: #CFDCC8;
+
+  /* Background */
+  --color-ivory: #F5F3EC;
+  --color-white: #FFFFFF;
+
+  /* Surface and borders */
+  --color-sand: #D8D2BF;
+  --color-border: #E5E0D4;
+
+  /* Text */
+  --color-charcoal: #252A24;
+  --color-secondary: #5F6B5C;
+  --color-stone: #858A80;
+
+  /* Accent */
+  --color-terracotta: #B77945;
+}

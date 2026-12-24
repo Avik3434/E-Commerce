@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="100%" height="100%">
+  <defs>
+    <style>
+      .brand-text {
+        font-family: 'Georgia', 'Playfair Display', 'Times New Roman', serif;
+        font-weight: 700;
+        font-size: 84px;
+        fill: #1B4332;
+        letter-spacing: -1.5px;
+      }
+      .tagline-text {
+        font-family: 'Inter', 'Helvetica Neue', 'Arial', sans-serif;
+        font-weight: 500;
+        font-size: 16px;
+        fill: #1B4332;
+        letter-spacing: 3.5px;
+      }
+    </style>
+  </defs>
+
+  
+  <g transform="translate(20, 102)">
+    
+    <text x="0" y="0" class="brand-text">On</text>
+    
+    <path d="M 33 -52 C 42 -58, 52 -48, 45 -35 C 40 -26, 28 -25, 25 -32 C 23 -38, 27 -47, 33 -52 Z" fill="#588157" />
+    <path d="M 27 -30 C 31 -38, 38 -45, 44 -48" fill="none" stroke="#F9F8F4" stroke-width="1.5" stroke-linecap="round" />
+
+    
+    <text x="112" y="0" class="brand-text">Your</text>
+
+    
+    <g transform="translate(302, -59)">
+      
+      <path d="M 0 0 L 24 0 C 50 0, 62 16, 62 30 C 62 44, 50 59, 24 59 L 0 59 Z" fill="none" stroke="#1B4332" stroke-width="9.5" stroke-linejoin="round" />
+      
+      <path d="M 5 5 L 25 11 L 25 51 L 5 55 Z" fill="#F9F8F4" stroke="#588157" stroke-width="3" stroke-linejoin="round" />
+      
+      <circle cx="19" cy="31" r="3" fill="#C86A4B" />
+    </g>
+
+    
+    <text x="374" y="0" class="brand-text">oor</text>
+  </g>
+
+  
+  <text x="320" y="138" text-anchor="middle" class="tagline-text">
+    FRESH • ORGANIC • DIRECT TO YOU
+  </text>
+</svg>
