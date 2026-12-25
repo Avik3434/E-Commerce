@@ -22,6 +22,8 @@ const envSchema = z
     SMTP_PASS: z.string().optional(),
 
     MAIL_FROM: z.string().min(1),
+
+    REDIS_URL: z.url().startsWith("redis://").or(z.url().startsWith("rediss://")),
   })
   .superRefine((data, ctx) => {
     const hasUser = Boolean(data.SMTP_USER?.trim());
