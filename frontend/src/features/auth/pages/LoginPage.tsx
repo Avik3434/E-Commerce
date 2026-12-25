@@ -6,8 +6,6 @@ import { useAuth } from "../hooks/useAuth";
 import { AuthIllustration } from "../components/AuthIllustration";
 import { InputBox } from "../components/InputBox";
 import { AuthButton } from "../components/AuthButton";
-import PrivacyPolicyPage from "../../../pages/legal/PrivacyPolicy";
-import TermsOfUsePage from "../../../pages/legal/TermsOfService";
 
 function LoginPage() {
   const { login } = useAuth();

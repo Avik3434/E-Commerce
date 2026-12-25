@@ -1,6 +1,5 @@
 import {
   PASSWORD_RESET_TTL_MINUTES,
-  PASSWORD_RESET_COOLDOWN_SECONDS,
 } from "./auth.constants.js";
 import { env } from "../../config/env.js";
 import { sendMail } from "../../shared/services/mailer.js";

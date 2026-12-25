@@ -48,6 +48,7 @@ export function Button({
       className={`
         inline-flex w-full items-center justify-center gap-2
         rounded-xl font-semibold
+        cursor-pointer
         transition-colors duration-200
         focus-visible:outline-2 focus-visible:outline-offset-2
         focus-visible:outline-forest

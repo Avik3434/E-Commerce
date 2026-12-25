@@ -10,6 +10,7 @@ import LoginPage from "../features/auth/pages/LoginPage";
 import VerifyEmailPage from "../features/auth/pages/VerifyEmailPage";
 import PrivacyPolicyPage from "../pages/legal/PrivacyPolicy";
 import TermsOfUsePage from "../pages/legal/TermsOfService";
+import ForgotPasswordPage from "../features/auth/pages/ForgotPasswordPage";
 
 function HomePage() {
   return <h1>Home Page</h1>;
@@ -37,6 +38,7 @@ function AppRoutes() {
           <Route element={<GuestRoute />}>
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
+            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
           </Route>
 
           {/* Protected routes */}

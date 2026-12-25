@@ -83,7 +83,6 @@ export const refreshToken = async () => {
   return response.data.data;
 };
 
-
 export const resendVerificationEmail = async (data: EmailPayload) => {
   const response = await api.post("/auth/resend-verification", data)
   return response.data;
@@ -99,8 +98,8 @@ export const logoutAll = async () =>{
   return response.data;
 }
 
-export const forgotPassword = async (data: EmailPayload) => {
-  const response = await api.post("/auth/forgot-password", data);
+export const forgotPassword = async (email: EmailPayload) => {
+  const response = await api.post("/auth/forgot-password", email);
   return response.data;
 }
 

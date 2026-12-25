@@ -63,7 +63,7 @@ export function AccountDropDown() {
         <div
           className="
     absolute right-0 top-full z-50
-    w-[340px] rounded-2xl border border-border
+    w-[240px] rounded-2xl border border-border
     bg-white p-5 shadow-lg
 
     after:absolute
