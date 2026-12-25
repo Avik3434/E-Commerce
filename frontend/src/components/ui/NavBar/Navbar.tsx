@@ -1,4 +1,4 @@
-import { Bell, UserRound, ShoppingCart } from "lucide-react";
+import { Bell, ShoppingCart } from "lucide-react";
 
 
 import {
@@ -25,7 +25,7 @@ interface NavbarProps {
   onCartClick: () => void;
 }
 
-export function Navbar({
+export function NavBar({
   searchValue,
   onSearchChange,
   onSearch,

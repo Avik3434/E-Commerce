@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { Outlet } from "react-router-dom";
-import { Navbar } from "../components/ui/NavBar/NavBar";
+import { NavBar } from "../components/ui/NavBar/Navbar";
+import Footer from "../components/ui/footer/Footer";
 
 export function MainLayout() {
   const [search, setSearch] = useState("");
 
   return (
     <>
-      <Navbar
+      <NavBar
         searchValue={search}
         onSearchChange={setSearch}
         onSearch={(value) => console.log("Search:", value)}
@@ -23,6 +24,9 @@ export function MainLayout() {
       <main>
         <Outlet />
       </main>
+      <Footer 
+      
+      />
     </>
   );
 }

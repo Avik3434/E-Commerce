@@ -1,6 +1,11 @@
-import { useState, type SubmitEvent} from "react";
+import { useState, type SubmitEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Eye, EyeOff, Lock, Mail } from "lucide-react";
+
 import { useAuth } from "../hooks/useAuth";
+import { AuthIllustration } from "../components/AuthIllustration";
+import { InputBox } from "../components/InputBox";
+import { AuthButton } from "../components/AuthButton";
 
 function LoginPage() {
   const { login } = useAuth();
@@ -10,6 +15,8 @@ function LoginPage() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
@@ -24,49 +31,161 @@ function LoginPage() {
     try {
       await login({ email, password });
       navigate(from, { replace: true });
-    } catch (err: unknown) {
+    } catch {
       setError("Invalid email or password. Please try again.");
     } finally {
       setSubmitting(false);
     }
   };
-  console.log("API URL:", import.meta.env.VITE_API_URL);
+
   return (
-    <form onSubmit={handleSubmit}>
-      <h1>Login</h1>
+    <main className="min-h-screen bg-[#F7F5EF] px-4 py-5 sm:px-6 sm:py-14 lg:px-10 lg:py-16">
+      <div className="mx-auto grid min-h-[620px] max-w-5xl overflow-hidden rounded-3xl bg-white shadow-[0_2px_20px_rgba(37,42,36,0.07)] lg:grid-cols-2">
 
-      <input
-        type="email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        placeholder="Email"
-        autoComplete="email"
-        required
-      />
+        <section className="relative hidden overflow-hidden lg:block [&>*]:!absolute [&>*]:!inset-0 [&>*]:!m-0 [&>*]:!max-h-none [&>*]:!max-w-none [&>*]:!p-0 [&_img]:!h-full [&_img]:!w-full [&_img]:!max-h-none [&_img]:!max-w-none [&_img]:!object-cover">
+          <AuthIllustration />
+        </section>
 
-      <input
-        type="password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-        placeholder="Password"
-        autoComplete="current-password"
-        required
-      />
+        {/* Login Form Panel */}
+        <section className="flex items-center justify-center px-6 py-12 sm:px-12 lg:px-16">
+          <div className="w-full max-w-md">
 
-      {error && <p role="alert">{error}</p>}
+            {/* Logo and Heading */}
+            <div className="mb-8">
+              <div className="mb-9 flex flex-col items-center text-center">
+                <img
+                  src="/images/logo/OnYourDoor.svg"
+                  alt="OnYourDoor"
+                  className="mb-2 h-20 w-auto object-contain"
+                />
 
-      <button type="submit" disabled={submitting}>
-        {submitting ? "Logging in..." : "Log in"}
-      </button>
+                <p className="text-sm font-medium tracking-wide text-secondary">
+                  Everything on your door
+                </p>
+              </div>
 
-      <p>
-        <Link to="/forgot-password">Forgot password?</Link>
-      </p>
+              <h1 className="text-3xl font-bold tracking-tight text-charcoal sm:text-4xl">
+                Welcome back!
+              </h1>
 
-      <p>
-        Don't have an account? <Link to="/register">Register</Link>
-      </p>
-    </form>
+              <p className="mt-2 text-sm text-secondary">
+                Sign in to continue shopping with us.
+              </p>
+            </div>
+
+            {/* Login Form */}
+            <form onSubmit={handleSubmit} className="space-y-5">
+
+              <InputBox
+                label="Email Address"
+                type="email"
+                placeholder="Enter your email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                leftIcon={<Mail size={18} />}
+                autoComplete="email"
+                required
+              />
+
+              <InputBox
+                label="Password"
+                type={showPassword ? "text" : "password"}
+                placeholder="Enter your password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                leftIcon={<Lock size={18} />}
+                rightElement={
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    className="text-stone transition-colors hover:text-forest"
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                  >
+                    {showPassword ? (
+                      <EyeOff size={18} />
+                    ) : (
+                      <Eye size={18} />
+                    )}
+                  </button>
+                }
+                autoComplete="current-password"
+                required
+              />
+
+              {/* Forgot Password */}
+              <div className="flex justify-end">
+                <Link
+                  to="/forgot-password"
+                  className="text-sm font-medium text-forest transition-colors hover:text-sage"
+                >
+                  Forgot password?
+                </Link>
+              </div>
+
+              {/* Privacy Policy Checkbox */}
+              <label className="flex cursor-pointer items-start gap-2.5 text-sm text-secondary">
+                <input
+                  type="checkbox"
+                  checked={privacyAccepted}
+                  onChange={(e) => setPrivacyAccepted(e.target.checked)}
+                  required
+                  className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-forest"
+                />
+
+                <span>
+                  I agree to the{" "}
+                  <Link
+                    to="/privacy-policy"
+                    className="font-semibold text-forest hover:underline"
+                  >
+                    Privacy Policy
+                  </Link>{" "}
+                  and{" "}
+                  <Link
+                    to="/terms"
+                    className="font-semibold text-forest hover:underline"
+                  >
+                    Terms of Service
+                  </Link>.
+                </span>
+              </label>
+
+              {/* Error */}
+              {error && (
+                <p
+                  role="alert"
+                  className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600"
+                >
+                  {error}
+                </p>
+              )}
+
+              {/* Submit */}
+              <AuthButton
+                type="submit"
+                bgColor="#2F5D3A"
+                textColor="#FFFFFF"
+                isLoading={submitting}
+              >
+                Sign In
+              </AuthButton>
+            </form>
+
+            {/* Register Link */}
+            <p className="mt-8 text-center text-sm text-secondary">
+              Don't have an account?{" "}
+              <Link
+                to="/register"
+                className="font-semibold text-forest transition-colors hover:text-sage"
+              >
+                Create an account
+              </Link>
+            </p>
+
+          </div>
+        </section>
+      </div>
+    </main>
   );
 }
 
