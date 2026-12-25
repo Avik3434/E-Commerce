@@ -1,0 +1,53 @@
+@keyframes authSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes authPageFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes illustrationFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.auth-form-enter {
+  animation: authSlideIn 300ms ease-out both;
+}
+
+.auth-illustration-enter {
+  animation: illustrationFadeIn 400ms ease-out both;
+}
+
+.auth-page-enter {
+  animation: authPageFadeIn 500ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-form-enter,
+  .auth-illustration-enter,
+  .auth-page-enter {
+    animation: none;
+  }
+}

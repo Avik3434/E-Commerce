@@ -1,11 +1,13 @@
 import { useState, type SubmitEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Lock, Mail } from "lucide-react";
-
+import "../../../styles/auth/AuthAnimation.css"
 import { useAuth } from "../hooks/useAuth";
 import { AuthIllustration } from "../components/AuthIllustration";
 import { InputBox } from "../components/InputBox";
 import { AuthButton } from "../components/AuthButton";
+import PrivacyPolicyPage from "../../../pages/legal/PrivacyPolicy";
+import TermsOfUsePage from "../../../pages/legal/TermsOfService";
 
 function LoginPage() {
   const { login } = useAuth();
@@ -39,7 +41,7 @@ function LoginPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#F7F5EF] px-4 py-5 sm:px-6 sm:py-14 lg:px-10 lg:py-16">
+    <main className="auth-page-enter min-h-screen bg-[#F7F5EF] px-4 py-5 sm:px-6 sm:py-14 lg:px-10 lg:py-16">
       <div className="mx-auto grid min-h-[620px] max-w-5xl overflow-hidden rounded-3xl bg-white shadow-[0_2px_20px_rgba(37,42,36,0.07)] lg:grid-cols-2">
 
         <section className="relative hidden overflow-hidden lg:block [&>*]:!absolute [&>*]:!inset-0 [&>*]:!m-0 [&>*]:!max-h-none [&>*]:!max-w-none [&>*]:!p-0 [&_img]:!h-full [&_img]:!w-full [&_img]:!max-h-none [&_img]:!max-w-none [&_img]:!object-cover">

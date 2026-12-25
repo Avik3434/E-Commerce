@@ -8,6 +8,9 @@ import ProfilePage from "../features/auth/pages/ProfilePage";
 import RegisterPage from "../features/auth/pages/RegisterPage";
 import LoginPage from "../features/auth/pages/LoginPage";
 import VerifyEmailPage from "../features/auth/pages/VerifyEmailPage";
+import PrivacyPolicyPage from "../pages/legal/PrivacyPolicy";
+import TermsOfUsePage from "../pages/legal/TermsOfService";
+
 function HomePage() {
   return <h1>Home Page</h1>;
 }
@@ -27,6 +30,8 @@ function AppRoutes() {
           {/* Public routes */}
           <Route path="/" element={<HomePage />} />
           <Route path="/verify-email" element={<VerifyEmailPage />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+          <Route path="/terms" element={<TermsOfUsePage />} />
 
           {/* Guest routes */}
           <Route element={<GuestRoute />}>
