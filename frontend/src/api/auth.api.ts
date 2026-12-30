@@ -21,6 +21,8 @@ export interface EmailPayload {
 export interface ResetPasswordPayload {
   token: string;
   password: string;
+  captchaId: string;
+  userAnswer: string;
 }
 
 export interface ChangePasswordPayload {
@@ -51,6 +53,15 @@ export interface RefreshResponse {
 
 export interface MeResponse {
   user: AuthUser;
+}
+
+export interface GetCaptchaResponse {
+  captchaId: string;
+  image: string;
+}
+export async function getCaptcha(): Promise<GetCaptchaResponse> {
+  const response = await api.get("/auth/captcha");
+  return response.data.data;
 }
 
 export const register = async (data: RegisterPayload) => {

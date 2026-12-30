@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { LogIn, UserRoundPlus } from "lucide-react";
 
 import { Button } from "./Button";
-import { IconButton } from "../../../components/ui/NavBar/index";
+import { IconButton } from "../../../components/Layout/NavBar/index";
 
 export function AccountDropDown() {
   const { isAuthenticated, isLoading } = useAuth();

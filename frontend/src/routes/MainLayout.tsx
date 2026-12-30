@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Outlet } from "react-router-dom";
-import { NavBar } from "../components/ui/NavBar/Navbar";
-import Footer from "../components/ui/footer/Footer";
+import { NavBar } from "../components/Layout/NavBar/Navbar";
+import Footer from "../components/Layout/footer/Footer";
 
 export function MainLayout() {
   const [search, setSearch] = useState("");

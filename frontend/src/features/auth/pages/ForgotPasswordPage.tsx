@@ -91,7 +91,7 @@ function ForgotPasswordPage() {
                   role="status"
                   className="text-sm font-medium text-forest"
                 >
-                  A password reset link has been sent to your email.
+                  if an account exists, a reset link will be sent.
                 </p>
               )}
 

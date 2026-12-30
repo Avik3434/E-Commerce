@@ -258,9 +258,9 @@ export async function resetPasswordController(
   next: NextFunction
 ) {
   try {
-    const { token, password , captchaId, captchaAnswer} = req.body as ResetPasswordBody;
+    const { token, password , captchaId, userAnswer} = req.body as ResetPasswordBody;
 
-    const isCaptchaValid = await verifyCaptcha({captchaId: captchaId, userAnswer: captchaAnswer})
+    const isCaptchaValid = await verifyCaptcha({captchaId: captchaId, userAnswer: userAnswer})
     
     if (!isCaptchaValid) {
       throw new AppError("Invalid or expired CAPTCHA", 400);

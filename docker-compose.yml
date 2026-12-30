@@ -12,7 +12,15 @@ services:
       - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql
-
+  redis:
+    image: redis:7-alpine
+    container_name: onyourdoor-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
   mailpit:
     image: axllent/mailpit
     container_name: ecommerce-mailpit
@@ -22,3 +30,4 @@ services:
       - "127.0.0.1:1025:1025"   # SMTP   # SMTP
 volumes:
   postgres_data:
+  redis_data:
