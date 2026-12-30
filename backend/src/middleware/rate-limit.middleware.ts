@@ -16,7 +16,7 @@ function createLimiter(windowMs: number, limit: number) {
 
 export const registerLimiter = createLimiter(60 * 60 * 1000, 10);      // 10/hour
 export const verifyEmailLimiter = createLimiter(15 * 60 * 1000, 10);   // 10/15 min
-export const resendLimiter = createLimiter(15 * 60 * 1000, 5); 
+export const resendLimiter = createLimiter(15 * 60 * 1000, 5);
 
 export const loginLimiter = createLimiter(
   15 * 60 * 1000,
@@ -29,3 +29,7 @@ export const forgotPasswordLimiter = createLimiter(15 * 60 * 1000, 5);
 export const resetPasswordLimiter = createLimiter(15 * 60 * 1000, 10);
 
 export const changePasswordLimiter = createLimiter(15 * 60 * 1000, 10);
+export const captchaLimiter = createLimiter(
+  60 * 1000,
+  10,        
+);

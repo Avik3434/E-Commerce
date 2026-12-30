@@ -38,6 +38,7 @@ import {
   changePasswordController
 } from "./auth.controller.js";
 import { requireAuth } from "../../middleware/require.auth.middleware.js";
+import { generateCaptchaController } from "./captcha.controller.js";
 
 const router = Router();
 
@@ -111,5 +112,10 @@ router.post(
   changePasswordLimiter,
   validate(changePasswordSchema),
   changePasswordController
+);
+
+router.get(
+  "/captcha",
+  generateCaptchaController
 );
 export default router;

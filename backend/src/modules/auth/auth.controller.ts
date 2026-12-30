@@ -13,6 +13,7 @@ import { rotateRefreshToken } from "./session.service.js";
 import { createPasswordResetToken, resetPassword, changePassword } from "./password.service.js";
 import { sendPasswordResetEmail } from "./auth.email.reset.js";
 import type { ForgotPasswordBody, ResetPasswordBody, ChangePasswordBody, changePasswordSchema } from "./auth.validation.js";
+import { verifyCaptcha } from "../../shared/services/captcha.service.js";
 
 export async function registerController(
   req: Request,
@@ -257,8 +258,14 @@ export async function resetPasswordController(
   next: NextFunction
 ) {
   try {
-    const { token, password } = req.body as ResetPasswordBody;
+    const { token, password , captchaId, captchaAnswer} = req.body as ResetPasswordBody;
 
+    const isCaptchaValid = await verifyCaptcha({captchaId: captchaId, userAnswer: captchaAnswer})
+    
+    if (!isCaptchaValid) {
+      throw new AppError("Invalid or expired CAPTCHA", 400);
+    }
+    
     await resetPassword(token, password);
 
     clearRefreshCookie(res); // this browser's own session is dead too

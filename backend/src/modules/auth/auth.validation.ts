@@ -50,6 +50,12 @@ export const resetPasswordSchema = z.object({
   body: z.object({
     token: z.string().regex(/^[0-9a-f]{64}$/, "Invalid token"),
     password: z.string().min(8).max(128), // same rules as register
+    captchaId: z.uuid(),
+    captchaAnswer: z
+      .string()
+      .trim()
+      .min(1, "CAPTCHA is required")
+      .max(10, "Invalid CAPTCHA"),
   }),
 });
 
